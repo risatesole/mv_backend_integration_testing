@@ -78,10 +78,15 @@ describe('POST /api/auth/signup - username field', () => {
   })
 
   test('accepts valid username', async () => {
+    const name = randomName();
+    const username = randomUsername();
+    const email = randomEmail();
+
+
     const response = await signup({
-      username: randomUsername(),
-      email: randomEmail(),
-      name: randomName(),
+      username: username,
+      email: email,
+      name: name,
       password: randomPassword(),
     })
 
@@ -90,7 +95,15 @@ describe('POST /api/auth/signup - username field', () => {
       body: {
         success: true,
         message: 'User created successfully',
+        data: {
+          userid: expect.any(Number),
+          name: name,
+          username: username,
+          email: email,
+        },
       },
     })
+
+
   })
 })
